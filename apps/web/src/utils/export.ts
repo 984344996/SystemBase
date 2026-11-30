@@ -1,5 +1,6 @@
 import type { PageResult } from "@sb/shared";
 import { MAX_PAGE_SIZE } from "@sb/shared";
+import { downloadText } from "./download";
 
 /** 导出列定义：title 为表头；value 取单元格值（可做格式化，如时间、字典文案） */
 export interface ExportColumn<T> {
@@ -24,15 +25,6 @@ export function toCsv<T>(rows: T[], columns: ExportColumn<T>[]): string {
   return "\uFEFF" + lines.join("\r\n");
 }
 
-/** 触发浏览器下载 */
-export function downloadText(content: string, filename: string, type = "text/csv;charset=utf-8") {
-  const url = URL.createObjectURL(new Blob([content], { type }));
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
 
 /**
  * 按当前查询条件逐页拉取全部数据并导出 CSV（Excel 可直接打开）。

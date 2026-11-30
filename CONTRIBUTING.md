@@ -48,7 +48,7 @@ apps/server/src/
 - **API 层**：create/update 参数用 `Partial<XxxRow>` 等具体类型，删除返回用 `DeleteResult`，不用 `Record<string, unknown>`
 - **编辑表单只提交 DTO 白名单字段**：不要 `Object.assign(form, row)` 后把整行提交（id/createdAt 等会被后端 `forbidNonWhitelisted` 拒绝）
 - **提交按钮**：写操作一律 `saving` + `:loading` 防重复提交
-- **下载**：带 Authorization 头请求 Blob（`responseType: "blob"` + `saveBlob`），不要把 token 拼进 URL
+- **下载**：统一用 `utils/download.ts`（`saveBlob` / `downloadText`）；带 Authorization 头请求 Blob（`responseType: "blob"`）再 `saveBlob`，不要把 token 拼进 URL
 - **密码规则**：用 `utils/password.ts`（与后端同一套 `@sb/shared` 校验函数），不要自己写长度判断
 - **类型检查与测试**：`pnpm --filter @sb/web lint`（vue-tsc）、`pnpm --filter @sb/web test`（vitest，测试文件与被测文件放一起：`xxx.spec.ts`）
 

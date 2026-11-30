@@ -93,7 +93,8 @@ import { usePagedList } from "@/composables/usePagedList";
 import { ElMessage } from "element-plus";
 import { monitorApi } from "@/api/system";
 import { formatSize, today } from "@/utils/datetime";
-import { LOG_CATEGORY_OPTIONS, LOG_LEVEL_OPTIONS, entryDetail, levelTagType, saveBlob } from "@/utils/log";
+import { LOG_CATEGORY_OPTIONS, LOG_LEVEL_OPTIONS, entryDetail, levelTagType } from "@/utils/log";
+import { saveBlob } from "@/utils/download";
 
 const files = ref<{ date: string; size: number }[]>([]);
 /** 命中过多时后端只保留最新一部分，页面上提示 */

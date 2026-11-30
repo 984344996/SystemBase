@@ -43,7 +43,7 @@ cp deploy/envs/local.env.example deploy/envs/local.env # 确认 DATABASE_URL 指
 登录 `http://localhost:5173` ｜ admin / admin123。`./sb.sh local stop | status | fresh | logs` 见 [部署指南](docs/deploy.md)。
 
 > 没装 MySQL：`docker compose -f docker-compose.dev.yml up -d`，把 `local.env` 的 `DATABASE_URL` 改成 `mysql://root:root@127.0.0.1:3306/system_base`。
-> `pnpm dev` 只并行启动三个 watch 进程，不建 `.env` 软链、不跑迁移，日常请用 `./sb.sh local start`（`make dev` 等价）。
+> 只想单独调试一端：`pnpm dev:server` / `pnpm dev:web`（不建 `.env` 软链、不跑迁移，日常请用 `./sb.sh local start`，`make dev` 等价）。
 
 ## 基于本框架开新项目
 

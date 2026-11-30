@@ -2,7 +2,16 @@
 
 ## Unreleased
 
-### 第二轮框架审查修复（docs/review-2026-11-22.md）
+### 冗余清理
+
+- 删除未被引用的 `scripts/gen-random.py`（生成密钥改用 `openssl rand -hex 32` 或 `node -e …`，见 `remote.env.example`）
+- 删除根目录 `pnpm dev` 脚本及其唯一依赖 `concurrently`（不建 `.env` 软链、不跑迁移，容易误用）；日常用 `./sb.sh local start`，单独调试一端用 `pnpm dev:server` / `pnpm dev:web`
+- 前端两份重复的浏览器下载实现合并为 `utils/download.ts`（`saveBlob` / `downloadText`）
+- 已结案的三份审查报告移入 `docs/archive/`；`init-project --remove-example` 会一并删除
+- `docs/paths.md` 去掉具体服务器 IP、域名、同机其他应用等实例信息与已过时的「上传目录需要修」章节，改为通用说明
+- `docs/conventions.md`、`docs/upgrade-path.md` 修正与当前代码不一致的描述（DTO 文件位置、业务页面目录、时区约定、不存在的 JobLog 表等）
+
+### 第二轮框架审查修复（docs/archive/review-2026-11-22.md）
 
 **⚠️ 行为变更（升级必读）**
 - 新迁移 `20261122000000_refresh_token_session`：RefreshToken 增加 `sessionId` / `sessionStartedAt`（存量记录自动回填）
@@ -102,7 +111,7 @@
 - 后端覆盖率门 35% → 50%；首屏 JS 469KB → 346KB（图标按需加载、Vue 单独分包）
 - `make dev` 改为调用 `./sb.sh local start`；`prisma validate` 不再依赖本机 `.env`
 
-### 部署流程审查修复（docs/deploy-review.md）
+### 部署流程审查修复（docs/archive/deploy-review.md）
 
 **⚠️ 行为变更（升级必读）**
 - 发布改为**服务器后台执行**：本机只跟踪日志，Ctrl-C / 断网不会中断；新增 `./sb.sh <env> deploy-log [版本号]` 查看结果
@@ -139,7 +148,7 @@
 - 新增：`ADMIN_INITIAL_PASSWORD`（各 `deploy/envs/*.env` 应用段，默认 `admin123`）——seed 创建超管时读取；只在超管账号不存在时生效，已存在不覆盖
 - 修复：发布/init 完成提示里写死的 `admin / admin123` 改为指向该配置
 
-### 设计审查修复（docs/review-2026-10-24.md）
+### 设计审查修复（docs/archive/review-2026-10-24.md）
 
 **⚠️ 行为变更（升级必读）**
 - 权限守卫改为**默认拒绝**：接口必须声明 `@RequirePermissions` / `@LoginOnly` / `@Public` 之一，否则 403。自定义业务模块里「登录即可」的接口需补 `@LoginOnly()`

@@ -4,11 +4,12 @@
 
 | 项 | 约定 |
 |---|---|
-| 后端业务模块 | `modules/<biz>/`，文件名 `xxx.module.ts / controller.ts / service.ts`，DTO 放 `dto/` |
+| 后端业务模块 | `modules/<biz>/`，文件名 `xxx.module.ts / xxx.controller.ts / xxx.service.ts / xxx.dto.ts`（DTO 多时可拆成 `dto/` 目录，如 auth） |
 | 处理器类 | `xxx.jobs.ts`（`@JobHandler` 类统一后缀 Job）|
-| 前端页面 | `views/<biz>/XxxList.vue`，与菜单 component 字段一一对应 |
+| 前端页面 | 业务页面放 `views/biz/<模块>/XxxList.vue`（框架页面在 `views/system/`），与菜单 component 字段一一对应 |
+| 前端接口 | `api/<模块>.ts`，一个后端模块一个文件 |
 | 权限码 | `<domain>:<action>` 三段式，如 `system:user:create`、`booking:list` |
-| 数据库表 | 模型 PascalCase 单数（`User`、`RefreshToken`），系统表加 `Sys` 前缀（`SysLock`）；**日志/审计/执行记录一律写日志文件，不建表** |
+| 数据库表 | 模型 PascalCase 单数（`User`、`RefreshToken`）；容易与业务重名的框架表加 `Sys` 前缀（`SysConfig`、`SysLock`）；新表用 `@@map("snake_case")`；**日志/审计/执行记录一律写日志文件，不建表** |
 | API 路径 | 复数资源 `/api/users`、`/api/jobs`；动作类 `/api/jobs/:id/run` |
 
 ## 接口规范
@@ -36,7 +37,7 @@ docs: 文档          chore: 构建/工具    perf: 性能
 - 禁止在 core/ 引用 modules/（分层铁律，见 architecture.md）
 - 日志输出一律结构化字段在前、消息在后：`logger.info({ userId }, '用户登录')`
 - 敏感信息（密码/token/密钥）禁止写日志（redact 已兜底，业务代码也不要手动打印）
-- 时间一律 ISO 8601 / Date；时区统一服务器本地（服务器 TZ=Asia/Shanghai）
+- 时间：接口返回 UTC ISO 字符串（带 `Z`），前端 `formatTime` 换算成本地时间；前端提交时间用 `Date.toISOString()`（后端 DTO 要求带时区）；只有日志文件名和日志内的时间按服务器本地时区（`SB_TZ`）
 
 ## 版本
 

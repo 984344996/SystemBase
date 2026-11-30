@@ -2,13 +2,13 @@
 
 > 审查日期：2026-11-06　｜　范围：`deploy.sh` 及其调用的 `deploy/server/*`（`remote-deploy.sh` / `setup-server.sh` / `ops.sh` / `db-backup.sh` / `setup-ssl.sh` / `nginx-setup.sh` / `env-tool.cjs` / `ecosystem.config.js`）
 > Windows 版 `deploy.ps1` 只核对了与本文问题相关的几处（标注「ps1 同样存在」）。
-> 调用链速查见 [flow.md](./flow.md)；本文关注**每一步失败后线上处于什么状态**，以及**哪里有错、哪里有风险**。
+> 调用链速查见 [flow.md](../flow.md)；本文关注**每一步失败后线上处于什么状态**，以及**哪里有错、哪里有风险**。
 
 ---
 
 ## 修复状态（2026-11-06 更新）
 
-> 下文第一～四节保留**审查时**的原始描述（行号对应修复前的脚本），修复后的流程以 [flow.md](./flow.md) / [deploy.md](./deploy.md) 为准。
+> 下文第一～四节保留**审查时**的原始描述（行号对应修复前的脚本），修复后的流程以 [flow.md](../flow.md) / [deploy.md](../deploy.md) 为准。
 
 | 编号 | 状态 | 处理方式 | 验证 |
 |---|---|---|---|

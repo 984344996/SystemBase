@@ -69,7 +69,7 @@ import { ElMessage } from "element-plus";
 import { fileApi, type FileRow } from "@/api/file";
 import { usePagedList } from "@/composables/usePagedList";
 import { formatSize, formatTime } from "@/utils/datetime";
-import { saveBlob } from "@/utils/log";
+import { saveBlob } from "@/utils/download";
 import { useAuthStore } from "@/stores/auth";
 import { useRowBusy } from "@/composables/useRowBusy";
 

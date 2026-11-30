@@ -12,12 +12,12 @@
 | `apps/server/src/core/**` | 守卫/过滤器/拦截器/分页/日志/安全/锁/Redis/指标 | **整体跟随上游**；除非修 bug，不要改动 |
 | `apps/server/src/app.module.ts` | 模块注册 | 每加一个业务模块要在 imports 里登记一行（合并点） |
 | `apps/server/src/database/seed.ts` | 超管/菜单/权限种子 | 新增业务菜单在 seed 里追加（合并点） |
-| `apps/server/prisma/schema.prisma` | 数据模型 | 业务表追加；框架表（User/Role/Menu/JobLog...）结构由上游演进 |
+| `apps/server/prisma/schema.prisma` | 数据模型 | 业务表追加；框架表（User/Role/Menu/Job/RefreshToken...）结构由上游演进 |
 | `apps/web/src/{composables,components,directives,stores,utils,layouts}/**` | usePagedList/TablePager/StatusTag、权限指令、请求封装、布局 | **整体跟随上游** |
 | `apps/web/src/views/system/**` | 系统管理页面（用户/角色/菜单/任务/日志...） | 跟随上游，除非有意定制 |
 | `apps/web/src/{main.ts,router/index.ts,styles}` | 入口/动态路由/全局样式 | 跟随上游；业务路由在 seed 的菜单数据里配，不进代码 |
 | `packages/shared/**` | 前后端同构类型与工具 | 跟随上游；业务共享类型可追加 |
-| `deploy/**`、`sb.sh`、`start-local.*`、`scripts/gen-crud.mjs` | 部署运维体系 | 跟随上游 |
+| `deploy/**`、`sb.sh`、`start-local.*`、`scripts/*.mjs` | 部署运维体系与脚手架 | 跟随上游 |
 | `docs/**`、`CONTRIBUTING.md`、`CHANGELOG.md` | 文档 | 跟随上游 |
 
 ### 业务文件（你的项目资产，升级不受影响）
@@ -25,10 +25,10 @@
 | 位置 | 内容 |
 |---|---|
 | `apps/server/src/modules/<你的模块>/**` | 业务 controller/service/dto（`example` 模块演示了标准结构，开新项目时删除） |
-| `apps/web/src/views/<你的页面>/**` + `apps/web/src/api/<你的模块>.ts` | 业务页面与 API 封装 |
+| `apps/web/src/views/biz/**` + `apps/web/src/api/<你的模块>.ts` | 业务页面与 API 封装（`gen-crud` 默认生成到这里） |
 | `schema.prisma` 里你新增的模型 | 业务数据表 |
 | `seed.ts` 里你追加的菜单/权限 | 业务菜单树 |
-| `apps/server/src/modules/job/` 里注册的 `@JobHandler` | 业务定时任务 |
+| 你的模块里的 `xxx.jobs.ts`（`@JobHandler`） | 业务定时任务（写在各自模块里，不要放进 `modules/job/`） |
 
 ## 二、升级操作步骤
 

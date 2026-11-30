@@ -1,7 +1,7 @@
 # 框架成熟度差距分析
 
 > 评估视角：把 SystemBase 当作「开新项目直接复用的基础框架」来要求（对标 RuoYi / vben-admin / Soybean Admin 这类成熟后台脚手架）。
-> 最近更新：2026-11-22（第二轮审查 docs/review-2026-11-22.md 的问题已全部处理，详见 CHANGELOG「第二轮框架审查修复」段）。
+> 最近更新：2026-11-22（第二轮审查 docs/archive/review-2026-11-22.md 的问题已全部处理，详见 CHANGELOG「第二轮框架审查修复」段）。
 
 ---
 
